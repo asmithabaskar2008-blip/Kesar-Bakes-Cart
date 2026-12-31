@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu and cart | Kesar Bakes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu-data.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Our menu</h1>
+    <!-- Filter buttons are made by app.js from the categories. aria-pressed shows which one is on. -->
+    <div class="filters" role="group" aria-label="Filter by category"></div>
+    <p id="menu-status" role="status"></p>
+    <ul id="menu" class="menu-grid"></ul>
+
+    <aside class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your order</h2>
+      <ul id="cart-lines"></ul>
+      <p id="cart-empty">Your cart is empty.</p>
+      <label for="code">Offer code</label>
+      <input id="code" autocomplete="off">
+      <dl class="totals">
+        <dt>Subtotal</dt><dd id="subtotal">₹0</dd>
+        <dt>Discount</dt><dd id="discount">₹0</dd>
+        <dt>To pay</dt><dd id="payable">₹0</dd>
+      </dl>
+      <p id="delivery-note"></p>
+      <!-- Polite live region: "Added Eggless brownies (box of 6)" -->
+      <p id="cart-live" class="visually-hidden" aria-live="polite"></p>
+    </aside>
+    <section aria-labelledby="enquiry-title">
+  <h2 id="enquiry-title">Custom Cake Enquiry</h2>
+  <form id="enquiry-form" novalidate>
+    <div>
+      <label for="enquiry-item">Item</label>
+      <select id="enquiry-item" name="item"></select>
+      <p id="item-error" class="field-error" aria-live="polite"></p>
+    </div>
+    <div>
+      <label for="enquiry-quantity">Quantity</label>
+      <input id="enquiry-quantity" name="quantity" type="number" min="1" max="20" value="1" required>
+      <p id="quantity-error" class="field-error" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <label for="enquiry-name">Your name</label>
+      <input id="enquiry-name" name="name" type="text" required>
+      <p id="name-error" class="field-error" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <label for="enquiry-phone">Phone number</label>
+      <input id="enquiry-phone" name="phone" type="tel" required>
+      <p id="phone-error" class="field-error" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <label for="enquiry-date">Event date</label>
+      <input id="enquiry-date" name="date" type="date" required>
+      <p id="date-error" class="field-error" aria-live="polite"></p>
+    </div>
+
+    <fieldset>
+      <legend>Delivery or pickup</legend>
+      <label><input type="radio" name="method" value="delivery"> Delivery</label>
+      <label><input type="radio" name="method" value="pickup"> Pickup</label>
+      <p id="method-error" class="field-error" aria-live="polite"></p>
+    </fieldset>
+
+    <div>
+      <label for="enquiry-address">Delivery address</label>
+      <textarea id="enquiry-address" name="address" rows="3"></textarea>
+      <p id="address-error" class="field-error" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <label for="enquiry-notes">Flavour, size &amp; message</label>
+      <textarea id="enquiry-notes" name="notes" rows="3"></textarea>
+      <p id="notes-error" class="field-error" aria-live="polite"></p>
+    </div>
+
+    <button type="submit">Send enquiry</button>
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+    <!-- Bring your Task 2 enquiry form here; app.js checks it with Cart.validateEnquiry before sending. -->
+  </main>
+</body>
+</html>
