@@ -42,7 +42,7 @@ function renderMenu() {
 
   els.menu.replaceChildren();
 
-  visible.forEach((item) => {
+  visible.forEach((item, index) => {
     const card = document.createElement('article');
     card.className = 'card';
 
@@ -52,7 +52,11 @@ function renderMenu() {
       img.alt = item.alt || item.name;
       img.width = item.width || 400;
       img.height = item.height || 300;
-      img.loading = 'lazy';
+      if (index === 0) {
+        img.fetchPriority = 'high';
+      } else {
+        img.loading = 'lazy';
+      }
       card.appendChild(img);
     }
 

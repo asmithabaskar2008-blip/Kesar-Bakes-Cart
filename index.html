@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Order freshly baked cakes, cookies, brownies, and healthy bakes from Kesar Bakes, or send a custom birthday cake enquiry.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>">
   <title>Menu and cart | Kesar Bakes</title>
   <link rel="stylesheet" href="styles.css">
   <script src="menu-data.js" defer></script>
@@ -15,7 +17,8 @@
     <!-- Filter buttons are made by app.js from the categories. aria-pressed shows which one is on. -->
     <div class="filters" role="group" aria-label="Filter by category"></div>
     <p id="menu-status" role="status"></p>
-    <ul id="menu" class="menu-grid"></ul>
+    <h2>Bakes &amp; treats</h2>
+  <div id="menu-grid" class="menu-grid"></div>
 
     <aside class="cart" aria-labelledby="cart-title">
       <h2 id="cart-title">Your order</h2>
@@ -48,13 +51,13 @@
 
     <div>
       <label for="enquiry-name">Your name</label>
-      <input id="enquiry-name" name="name" type="text" required>
+      <input id="enquiry-name" name="name" type="text" autocomplete="name" required>
       <p id="name-error" class="field-error" aria-live="polite"></p>
     </div>
 
     <div>
       <label for="enquiry-phone">Phone number</label>
-      <input id="enquiry-phone" name="phone" type="tel" required>
+      <input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-help" required>
       <p id="phone-error" class="field-error" aria-live="polite"></p>
     </div>
 
